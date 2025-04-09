@@ -4,7 +4,7 @@ package main
 
 import (
     "context"
-    "fmt"
+     "fmt"
     "time"
     "github.com/Azure/azure-sdk-for-go/sdk/azidentity"
     "github.com/Azure/azure-sdk-for-go/sdk/messaging/azservicebus"
@@ -16,13 +16,13 @@ func main() {
         panic(err)
     }
 
-    client, err := azservicebus.NewClient("sb-sample-queue.servicebus.windows.net", cred, nil)
+    client, err := azservicebus.NewClient("ns-golang.servicebus.windows.net", cred, nil)
     if err != nil {
         panic(err)
     }
     defer client.Close(context.Background())
 
-    sender, err := client.NewSender("test-queue", nil)
+    sender, err := client.NewSender("queue", nil)
     if err != nil {
         panic(err)
     }
@@ -35,7 +35,7 @@ func main() {
         panic(err)
     }
 
-    receiver, err := client.NewReceiverForQueue("test-queue", &azservicebus.ReceiverOptions{
+    receiver, err := client.NewReceiverForQueue("queue", &azservicebus.ReceiverOptions{
         ReceiveMode: azservicebus.ReceiveModePeekLock,
         //SubQueue:    azservicebus.SubQueueDeadLetter,
     })
